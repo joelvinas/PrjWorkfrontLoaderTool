@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, urlparse
 
 import core
 from core import AppError, Download
+import purge
+import crosswalk_files
 import crosswalk
 import push
 import validation
@@ -607,14 +609,14 @@ HTML = "text/html; charset=utf-8"
 JS = "application/javascript; charset=utf-8"
 CSS = "text/css; charset=utf-8"
 # Fixed list: a request path maps to one named file under web/. Nothing from the request is ever joined into a file path.
-PAGES = {"/": "setup", "/setup": "setup", "/log": "log", "/portfolio": "portfolio", "/custom-forms": "custom-forms", "/source": "source", "/definition": "definition", "/field-mapping": "field-mapping", "/calculated-fields": "calculated-fields", "/options-mapping": "options-mapping", "/field-validation": "field-validation", "/load": "load", "/crosswalk": "crosswalk"}
+PAGES = {"/": "setup", "/setup": "setup", "/log": "log", "/portfolio": "portfolio", "/custom-forms": "custom-forms", "/source": "source", "/definition": "definition", "/field-mapping": "field-mapping", "/calculated-fields": "calculated-fields", "/options-mapping": "options-mapping", "/field-validation": "field-validation", "/load": "load", "/crosswalk": "crosswalk", "/crosswalk/purge": "crosswalk-purge"}
 STATIC = {path: ("pages/%s.html" % name, HTML) for path, name in PAGES.items()}
 STATIC.update({"/%s.js" % name: ("js/%s.js" % name, JS) for name in set(PAGES.values())})
 STATIC.update({"/style.css": ("css/style.css", CSS), "/common.js": ("js/common.js", JS)})
 
 GET_ROUTES = {"/api/status": api_status, "/api/calllog": api_calllog, "/api/export/file": api_export_file}
 POST_ROUTES = {"/api/db/connect": api_db_connect, "/api/db/create": api_db_create, "/api/cache/clear": api_cache_clear, "/api/staging/settings": api_staging_settings}
-PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation, push, crosswalk]
+PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation, push, crosswalk, crosswalk_files, purge]
 for _m in PAGE_MODULES:
     GET_ROUTES.update(getattr(_m, "GET_ROUTES", {}))
     POST_ROUTES.update(getattr(_m, "POST_ROUTES", {}))
