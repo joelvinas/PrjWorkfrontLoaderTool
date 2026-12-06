@@ -156,7 +156,17 @@ t.check("confirming overwrites the whole mapping", row(s, NAME)["target_ref"] ==
 s = t.ok_post("/api/fieldmap/undo", {"definition_id": did})
 t.check("undo restores the mapping and derived fields, not option mappings", row(s, "derived:1")["target_ref"] == "name" and row(s, REGION)["target_ref"] == P["region"] and option_count() == 0 and not s["snapshot"], s["counts"])
 
-# a target removed in Workfront
+# the not-supported list is a deliverable
+listed = t.ok_post("/api/fieldmap/unsupported", {"definition_id": did, "bom": False})
+sheet = open(listed["path"], encoding="utf-8", newline="").read().splitlines()
+t.check("the not-supported list has the columns of the spec", sheet[0].replace('"', "") == ",".join(fieldmap.UNSUPPORTED_COLUMNS), sheet[0])
+t.check("one row per not-supported field, with what the schema says", len(sheet) == 3 and "fldPrgProjects0001" in sheet[1] + sheet[2] and "Linked record" in sheet[1] + sheet[2] and "tblDemoProjects0001" in sheet[1] + sheet[2], sheet)
+prj = flows.airtable_source(flows.J_TABLE)["source"]["source_id"]
+other = flows.definition("PROJ", prj, (), name="Lookups")
+listed = t.ok_post("/api/fieldmap/unsupported", {"definition_id": other["definition_id"]})
+sheet = open(listed["path"], encoding="utf-8", newline="").read()
+t.check("a lookup and a rollup name the table and field, or say it is not stated", "fldPrgRegion000001" in sheet and "fldPrgBudget000001" in sheet and "Program Budget Total" in sheet, sheet)
+
 form = t.mock_state()["forms"][flows.FORM["prg"]]["entries"]
 t.mock_patch(what="form_entries", id=flows.FORM["prg"], entries=[e for e in form if e["parameterID"] != P["region"]])
 t.ok_post("/api/forms/refresh", {"category_id": flows.FORM["prg"]})

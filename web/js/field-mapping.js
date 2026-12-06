@@ -90,13 +90,15 @@ function drawUnsupported() {
   const types = Array.from(new Set(list.map((f) => f.type_words))).sort();
   const filter = el("select", { "aria-label": "Filter by type" }, el("option", { value: "", text: "All types" }), types.map((t) => el("option", { value: t, text: t })));
   const host = el("div", {});
+  const saved = el("span", {});
   const draw = () => fill(host, table(["Source Field Name", "Source Field Type", "Looks up", "Reason"],
     list.filter((f) => !filter.value || f.type_words === filter.value).map((f) => el("tr", {}, td(el("span", { class: "primaryname", text: f.name }), el("span", { class: "sub" }, el("code", { text: f.source_uid }))), td(f.type_words), td(f.looks_up), td(f.unsupported_reason))), { label: "Not supported fields" }));
   filter.addEventListener("change", draw);
   draw();
   fill($("unsupported"), el("details", { class: "section" }, el("summary", {}, "⚠ ", el("b", { text: "Not supported for this migration (" + list.length + ")" }), el("span", { class: "sub", text: callout })),
     el("p", { class: "hint", text: "If a field is classed wrongly (for example it is really plain text in your file), change its class in the schema editor on the Source page." }),
-    el("div", { class: "row" }, filter), host));
+    el("div", { class: "row" }, filter), host,
+    el("div", { class: "row" }, button("Download the list (CSV)", (ev) => act(ev.target, async () => offerFile(saved, await post("/api/fieldmap/unsupported", { definition_id: definitionId, bom: $("bom").checked }))), "small"), saved)));
 }
 
 function draw() {
