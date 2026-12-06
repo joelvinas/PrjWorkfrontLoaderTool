@@ -31,7 +31,7 @@ HTTP_TIMEOUT = float(os.environ.get("LOADER_HTTP_TIMEOUT", "30"))
 MAX_ATTEMPTS = int(os.environ.get("LOADER_MAX_ATTEMPTS", "4"))
 BACKOFF_BASE = float(os.environ.get("LOADER_BACKOFF_BASE", "1.0"))       # seconds, doubled on each retry
 BACKOFF_CAP = 30.0
-MAX_REPLY = 100 * 1024 * 1024
+MAX_REPLY = 100 * 1024 * 1024        # a reply longer than this is refused rather than cut short
 _CLASS_RE = re.compile(r"^[A-Za-z][A-Za-z0-9._$]{1,120}$")
 
 
@@ -124,8 +124,8 @@ def explain(system, status):
     return "%s refused the request (HTTP %d)." % (name, status)
 
 
-def api_call(system, purpose, method, path, query=None, body=None, run_id=None, records_key=None):
-    """Send one call and return the parsed JSON reply. `path` starts with '/' and holds object codes and IDs only. Raises core.ApiError."""
+def api_call(system, purpose, method, path, query=None, body=None, run_id=None, records_key=None, with_raw=False):
+    """Send one call and return the parsed JSON reply (with_raw: the pair (reply, exact bytes)). `path` starts with '/' and holds object codes and IDs only. Raises core.ApiError."""
     if method not in ALLOWED_METHODS.get(system, ()):
         raise core.AppError("The method %s is not allowed for %s." % (method, system), 500)
     base, headers, per_second = _target(system)
@@ -148,8 +148,10 @@ def api_call(system, purpose, method, path, query=None, body=None, run_id=None, 
             req = urllib.request.Request(url, data=data, method=method, headers=headers)
             with _opener.open(req, timeout=HTTP_TIMEOUT) as resp:
                 status = resp.status
-                raw = resp.read(MAX_REPLY)
+                raw = resp.read(MAX_REPLY + 1)
             try:
+                if len(raw) > MAX_REPLY:
+                    raise ValueError("too long")
                 parsed = json.loads(raw.decode("utf-8")) if raw.strip() else None
                 ok = True
             except ValueError:
@@ -176,7 +178,7 @@ def api_call(system, purpose, method, path, query=None, body=None, run_id=None, 
         log_attempt({"system": system, "purpose": purpose, "method": method, "endpoint": path, "attempt": attempt, "status": status, "success": 1 if ok else 0,
                      "duration_ms": int((time.monotonic() - t0) * 1000), "records": records, "error": core.scrub(message)[:400] if message else None, "run_id": run_id})
         if ok:
-            return parsed
+            return (parsed, raw) if with_raw else parsed
         if not retry or attempt == MAX_ATTEMPTS:
             break
         try:
