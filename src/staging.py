@@ -42,6 +42,7 @@ class Staging(object):
         self.path, self.table_id, self.fields, self.label = path, table_id, fields, label
         self.file_backed, self.limit = file_backed, limit
         self.record_ids, self.rows, self.warnings, self.unknown_columns = [], 0, [], []
+        self.generated = set()                 # record IDs that are only the row position (the file holds no ID)
         self.conn = None
 
     def __enter__(self):
@@ -71,6 +72,8 @@ class Staging(object):
             if record_id in seen:
                 raise AppError("Two records in the file have the same record ID (%s). Record IDs must be unique." % record_id)
             seen.add(record_id)
+            if not native:
+                self.generated.add(record_id)
             self.record_ids.append(record_id)
             for key, value in values.items():
                 if isinstance(value, bool):

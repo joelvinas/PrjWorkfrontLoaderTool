@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load definition - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Load definition</h2>
+<section class="card">
+  <div class="row"><label>Definition: <select id="pick"></select></label><button id="btnNew" type="button">New definition</button></div>
+  <div id="state"></div>
+</section>
+<section class="card">
+  <h3>Object and source</h3>
+  <div class="row">
+    <label class="field">Name of this definition<input id="name" type="text" autocomplete="off"></label>
+    <label class="field">Object type<select id="objCode"></select></label>
+    <label class="field">Source<select id="source"></select></label>
+    <label class="field">Key column (the record's primary key)<select id="keyUid"></select></label>
+  </div>
+  <p class="hint" id="keyHint"></p>
+  <h3>Filters (all must hold)</h3>
+  <p class="hint">Used when one table holds more than one object type, for example type equals program. Text is compared trimmed and ignoring case. With no filter, every record is selected.</p>
+  <div id="filters"></div>
+  <button id="btnFilter" type="button" class="small">Add filter</button>
+</section>
+<section class="card">
+  <h3>Custom forms</h3>
+  <p class="hint">The primary form becomes the object's categoryID. With more than one form, all of them are attached in this order.</p>
+  <div class="row">
+    <span id="formPick" class="grow"></span>
+    <input id="newCategory" type="text" aria-label="New CategoryID" placeholder="or enter a new CategoryID" autocomplete="off">
+    <button id="btnAddCategory" type="button">Add</button>
+  </div>
+  <div id="selected"></div>
+  <div id="conflictPanel"></div>
+  <label><input id="bypass" type="checkbox" checked> Bypass required custom form fields when there is no data</label>
+</section>
+<section class="card">
+  <h3>Parent</h3>
+  <div class="row" role="radiogroup" aria-label="Parent choice">
+    <label><input type="radio" name="mode" value=""> None</label>
+    <label><input type="radio" name="mode" value="fixed"> The same fixed parent for every record</label>
+    <label><input type="radio" name="mode" value="file"> A relationship file (a parent per record)</label>
+  </div>
+  <div id="fixedParent" hidden class="row">
+    <label class="field">Parent type<select id="parentType"></select></label>
+    <label class="field">Parent<span id="parentPick"></span></label>
+    <label class="field">or its ID<input id="parentId" type="text" autocomplete="off"></label>
+    <span id="parentInfo" class="hint"></span>
+  </div>
+  <div id="fileParent" hidden>
+    <p class="hint">Built by hand, matched on primary keys: child_table_id, child_record_id, parent_table_id, parent_record_id, parent_object_type. <a href="/api/definition/relationship-template.csv" download>Download the template</a>.</p>
+    <div class="row"><input id="relPath" type="text" class="wide" aria-label="Relationship file path" placeholder="Path of the relationship file, for example data_input/parents.csv"><button id="btnCheckRel" type="button">Check the file</button></div>
+    <div id="relResult"></div>
+  </div>
+</section>
+<section class="card">
+  <h3>Call plan preview</h3>
+  <p class="hint">What one record will produce, in order. Nothing is sent from this page.</p>
+  <div id="plan"></div>
+</section>
+<section class="card">
+  <div class="row"><button id="btnSave" type="button" class="primary">Save definition</button><span id="saveMsg" class="msg"></span><span class="grow"></span><a class="btn" href="/field-mapping">Field mapping</a><button id="btnDelete" type="button" class="danger small">Delete definition</button></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/definition.js"></script>
+</body>
+</html>
