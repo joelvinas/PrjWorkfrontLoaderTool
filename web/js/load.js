@@ -56,6 +56,7 @@ async function start() {
   const n = count === "all" ? state.waiting : Math.min(count, state.waiting);
   const body = el("div", {}, el("p", {}, "This creates up to ", el("b", { text: num(n) + " " + state.definition.obj_code }), " object(s) in ", el("b", { text: state.environment }), ". The tool cannot delete them afterwards."));
   if (!(await dialog({ title: "Start the load?", body, confirm: "Load " + num(n), typed: state.production ? state.environment : undefined, prod: state.production }))) return;
+  clear($("preview"));                       // it showed what was next before this run
   const d = await post("/api/load/start", { definition_id: definitionId, count, stop_on_failed_record: $("stopRecord").checked, stop_on_failed_field: $("stopField").checked, confirm_host: state.production ? state.environment : undefined });
   setMsg("runMsg", "Run " + d.run_id + " started.");
   $("btnStart").disabled = true; $("btnCancel").hidden = false; shownRun = d.run_id; state.active_run = d.run_id;
