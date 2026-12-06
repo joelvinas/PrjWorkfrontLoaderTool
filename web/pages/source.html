@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Source data file and schema - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Source data file and schema</h2>
+<section class="card">
+  <h3>1. Choose a data file</h3>
+  <p class="hint">Files in <code id="folder"></code>. The tool only reads them; it never copies, changes or deletes them.</p>
+  <div id="files"></div>
+  <div class="row">
+    <button id="btnRescan" type="button">Rescan</button>
+    <input id="path" type="text" class="wide" aria-label="Path of a file elsewhere on this machine" placeholder="or type the path of a CSV or JSON file elsewhere on this machine" autocomplete="off">
+    <button id="btnUsePath" type="button">Use this path</button>
+  </div>
+</section>
+<section class="card" id="schemaCard" hidden>
+  <h3>2. Load its schema</h3>
+  <div id="chosen"></div>
+  <div class="row"><label>Table in the data file: <select id="dataTable"></select></label></div>
+  <div class="row" role="radiogroup" aria-label="Schema route">
+    <label><input type="radio" name="origin" value="inferred" checked> Infer from the data</label>
+    <label><input type="radio" name="origin" value="schema_file"> Schema file (CSV or JSON)</label>
+    <label><input type="radio" name="origin" value="airtable"> Airtable schema</label>
+  </div>
+  <div id="routeSchemaFile" hidden class="row"><input id="schemaFile" type="text" class="wide" aria-label="Schema file path" placeholder="Path of the schema file"></div>
+  <div id="routeAirtable" hidden>
+    <div class="row"><input id="airtablePath" type="text" class="wide" aria-label="Airtable schema file path" placeholder="Path of a saved Airtable Metadata API response (tables of a base)"></div>
+    <div id="importHost"></div>
+    <p class="hint">or paste the response:</p>
+    <textarea id="airtableText" rows="4" aria-label="Pasted Airtable schema"></textarea>
+    <div class="row"><button id="btnTables" type="button">Read the schema's tables</button><label>Table: <select id="schemaTable"></select></label></div>
+  </div>
+  <div class="row"><label>Source table label (used in the crosswalk): <input id="label" type="text" placeholder="automatic" autocomplete="off"></label>
+    <button id="btnLoad" type="button" class="primary">Load schema</button></div>
+</section>
+<section class="card">
+  <h3>Loaded sources</h3>
+  <div id="sources"></div>
+</section>
+<section class="card" id="detailCard" hidden>
+  <h3 id="detailTitle"></h3>
+  <div id="detailStatus"></div>
+  <div id="detailInfo"></div>
+  <div class="row"><button id="btnApply" type="button" class="primary" disabled>Apply schema changes</button><span id="applyMsg" class="msg"></span><span class="grow"></span><button id="btnDelete" type="button" class="danger small">Remove this source from the tool</button></div>
+  <div id="schemaGrid"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/source.js"></script>
+</body>
+</html>

@@ -15,3 +15,20 @@ def reference_data(forms=("prg", "fund", "prj")):
     for f in forms:
         t.ok_post("/api/forms/add", {"category_id": FORM[f]})
     return sorted(t.ok_get("/api/portfolio")["portfolios"]["items"], key=lambda p: p["obj_id"])
+
+
+P_TABLE, J_TABLE = "tblDemoPrograms0001", "tblDemoProjects0001"
+
+
+def data_path(name):
+    import os
+    return os.path.join(t.ROOT, "data_input", name)
+
+
+def airtable_source(table_id):
+    """A source from the demo Airtable data and a saved Airtable schema file."""
+    return t.ok_post("/api/source/create", {"path": data_path("airtable_data.json"), "origin": "airtable", "schema_path": data_path("airtable_schema.json"), "schema_table_id": table_id})
+
+
+def csv_source(name="tasks.csv"):
+    return t.ok_post("/api/source/create", {"path": data_path(name), "origin": "inferred"})
