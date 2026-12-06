@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 import core
 from core import AppError, Download
+import demo
 import deliverables
 import reconcile
 import purge
@@ -535,7 +536,7 @@ def api_status(_q):
         with core.db() as conn:
             db_info["problem"], db_info["counts"] = inspect_db(conn)
             file_backed = core.get_meta(conn, "staging_file_backed") == "1"
-    return {"version": APP_VERSION, "pages": sorted(PAGES), "demo": bool(os.environ.get("LOADER_DEMO")), "working_folder": core.home(), "data_folder": core.data_dir(),
+    return {"version": APP_VERSION, "pages": sorted(PAGES), "demo": bool(os.environ.get("LOADER_DEMO")), "demo_hint": os.environ.get("LOADER_DEMO_HINT", ""), "working_folder": core.home(), "data_folder": core.data_dir(),
             "export_folder": core.export_dir(), "manifest_folder": core.manifest_dir(),
             "config": {"problem": problem, "workfront_url": wf["base_url"], "host": core.workfront_host(cfg), "api_version": wf["api_version"],
                        "workfront_key": bool(wf["api_key"]), "production": bool(wf.get("production")),
@@ -734,7 +735,14 @@ def make_server(port):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
-    port = int(os.environ.get("PORT") or DEFAULT_PORT)
+    mocks = demo.start() if "--demo" in argv else []
+    try:
+        serve(int(os.environ.get("PORT") or (demo.APP_PORT if mocks else DEFAULT_PORT)))
+    finally:
+        demo.stop(mocks)
+
+
+def serve(port):
     problem = bootstrap()
     try:
         httpd = make_server(port)

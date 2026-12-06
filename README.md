@@ -12,6 +12,10 @@ The database (`db/loader.db`) and the `data_input/` folder are created on first 
 
 A push is only sent to this machine (the mock server) until `workfront.allow_push` is set to `true` in `config.json`.
 
+## Demo
+
+Run `start-demo.bat`, or `python src/server.py --demo`, and open http://127.0.0.1:8780. It starts mock Workfront and mock Airtable servers beside the tool, with fabricated sample data, in `tmp/demo`. Your own `config.json` and database are not touched, and every start is fresh. The steps are printed in the console and saved in `tmp/demo/DEMO_WALKTHROUGH.txt`.
+
 ## Test
 
     python test/run_regression.py
