@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 import core
 from core import AppError, Download
+import deliverables
 import reconcile
 import purge
 import crosswalk_files
@@ -617,7 +618,7 @@ STATIC.update({"/style.css": ("css/style.css", CSS), "/common.js": ("js/common.j
 
 GET_ROUTES = {"/api/status": api_status, "/api/calllog": api_calllog, "/api/export/file": api_export_file}
 POST_ROUTES = {"/api/db/connect": api_db_connect, "/api/db/create": api_db_create, "/api/cache/clear": api_cache_clear, "/api/staging/settings": api_staging_settings}
-PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation, push, crosswalk, crosswalk_files, purge, reconcile]
+PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation, push, crosswalk, crosswalk_files, purge, reconcile, deliverables]
 for _m in PAGE_MODULES:
     GET_ROUTES.update(getattr(_m, "GET_ROUTES", {}))
     POST_ROUTES.update(getattr(_m, "POST_ROUTES", {}))
