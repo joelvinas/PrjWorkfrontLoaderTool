@@ -296,7 +296,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/_mock/reset":
                 STATE = seed()
             elif path == "/_mock/fail":
-                STATE["faults"] = body.get("faults") or []
+                faults = body.get("faults") or []
+                if not all(isinstance(f, dict) for f in faults):
+                    return self._reply(400, {"error": {"message": "each fault must be an object"}})
+                STATE["faults"] = faults
             elif path == "/_mock/patch":
                 what = body["what"]
                 if what == "param":
