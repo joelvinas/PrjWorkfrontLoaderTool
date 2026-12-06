@@ -96,3 +96,7 @@ pre.result { background: var(--okbg); }
 
 code.value { white-space: pre-wrap; background: #f4f5f8; padding: 0 3px; }
 tr.yellow td { background: #fffbe6; }
+
+tr.red td { background: #fdf0ef; }
+tr.green td { background: #f1fbf4; }
+div.detail { padding: 4px 8px; }
