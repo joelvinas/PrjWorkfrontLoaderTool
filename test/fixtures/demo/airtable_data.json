@@ -1,0 +1,478 @@
+{
+ "tables": [
+  {
+   "id": "tblDemoPrograms0001",
+   "name": "Programs",
+   "records": [
+    {
+     "id": "recDemoPrg0000001",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrgName00000001": "Harbor Renewal",
+      "fldPrgCode00000001": "PRG-001",
+      "fldPrgRegion000001": "North",
+      "fldPrgBudget000001": 125000.5,
+      "fldPrgSpent0000001": 4000,
+      "fldPrgRemain000001": 121000.5,
+      "fldPrgLabel0000001": "PRG-001 - Harbor Renewal",
+      "fldPrgApproved0001": true,
+      "fldPrgFunding00001": [
+       "Grant",
+       "Internal"
+      ],
+      "fldPrgNotes0000001": "Phase one of the harbor work.",
+      "fldPrgProjects0001": [
+       "recDemoPrj0000001",
+       "recDemoPrj0000002",
+       "recDemoPrj0000003"
+      ]
+     }
+    },
+    {
+     "id": "recDemoPrg0000002",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrgName00000001": "Orchard Digital",
+      "fldPrgCode00000001": "PRG-002",
+      "fldPrgRegion000001": "south",
+      "fldPrgBudget000001": 80000,
+      "fldPrgSpent0000001": 12000.25,
+      "fldPrgRemain000001": 67999.75,
+      "fldPrgLabel0000001": "PRG-002 - Orchard Digital",
+      "fldPrgFunding00001": [
+       "Internal"
+      ],
+      "fldPrgProjects0001": [
+       "recDemoPrj0000004",
+       "recDemoPrj0000005"
+      ]
+     }
+    },
+    {
+     "id": "recDemoPrg0000003",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrgName00000001": "Meridian Labs",
+      "fldPrgCode00000001": "PRG-003",
+      "fldPrgRegion000001": "East",
+      "fldPrgBudget000001": 230000,
+      "fldPrgRemain000001": 230000,
+      "fldPrgLabel0000001": "PRG-003 - Meridian Labs",
+      "fldPrgApproved0001": true,
+      "fldPrgFunding00001": [
+       "Partner",
+       "Grant"
+      ],
+      "fldPrgNotes0000001": "Line one\nLine two, with a comma and \"quotes\".",
+      "fldPrgProjects0001": [
+       "recDemoPrj0000006",
+       "recDemoPrj0000007",
+       "recDemoPrj0000008"
+      ]
+     }
+    },
+    {
+     "id": "recDemoPrg0000004",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrgName00000001": "Cobalt Outreach",
+      "fldPrgCode00000001": "PRG-004",
+      "fldPrgRegion000001": "Central",
+      "fldPrgBudget000001": 42000,
+      "fldPrgSpent0000001": 100,
+      "fldPrgRemain000001": 41900,
+      "fldPrgLabel0000001": "PRG-004 - Cobalt Outreach",
+      "fldPrgNotes0000001": "Region needs a decision.",
+      "fldPrgProjects0001": [
+       "recDemoPrj0000009",
+       "recDemoPrj0000010"
+      ]
+     }
+    },
+    {
+     "id": "recDemoPrg0000005",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrgName00000001": "Lantern Support",
+      "fldPrgCode00000001": "PRG-005",
+      "fldPrgRegion000001": " West ",
+      "fldPrgBudget000001": 9000,
+      "fldPrgSpent0000001": 50,
+      "fldPrgRemain000001": 8950,
+      "fldPrgLabel0000001": "PRG-005 - Lantern Support",
+      "fldPrgApproved0001": true,
+      "fldPrgFunding00001": [
+       "Internal",
+       "Partner"
+      ],
+      "fldPrgNotes0000001": "  keeps its spaces  ",
+      "fldPrgProjects0001": [
+       "recDemoPrj0000011",
+       "recDemoPrj0000012"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "tblDemoProjects0001",
+   "name": "Projects",
+   "records": [
+    {
+     "id": "recDemoPrj0000001",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Dredge Survey",
+      "fldPrjCode00000001": "HR-01",
+      "fldPrjColor0000001": "Red",
+      "fldPrjTags00000001": [
+       "Design"
+      ],
+      "fldPrjKickoff00001": "2026-02-02",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 1200,
+      "fldPrjBuffer000001": 1320.0,
+      "fldPrjSummary00001": "Fabricated summary for HR-01.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000001"
+      ],
+      "fldPrjRegion000001": [
+       "North"
+      ],
+      "fldPrjBudgetSum001": 125000.5,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000002",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Pier Lighting",
+      "fldPrjCode00000001": "HR-02",
+      "fldPrjColor0000001": "RED",
+      "fldPrjTags00000001": [
+       "Design",
+       "Build"
+      ],
+      "fldPrjKickoff00001": "2026-02-09",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 3400.75,
+      "fldPrjBuffer000001": 3740.83,
+      "fldPrjSummary00001": "Fabricated summary for HR-02.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000001"
+      ],
+      "fldPrjRegion000001": [
+       "North"
+      ],
+      "fldPrjBudgetSum001": 125000.5,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000003",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Quay Repair",
+      "fldPrjCode00000001": "HR-03",
+      "fldPrjColor0000001": " blue ",
+      "fldPrjTags00000001": [
+       "Build"
+      ],
+      "fldPrjKickoff00001": "2026-03-01",
+      "fldPrjEstimate0001": 8800,
+      "fldPrjBuffer000001": 9680.0,
+      "fldPrjSummary00001": "Fabricated summary for HR-03.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000001"
+      ],
+      "fldPrjRegion000001": [
+       "North"
+      ],
+      "fldPrjBudgetSum001": 125000.5,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000004",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Catalog Rebuild",
+      "fldPrjCode00000001": "OD-01",
+      "fldPrjColor0000001": "Green",
+      "fldPrjTags00000001": [
+       "Build",
+       "Test"
+      ],
+      "fldPrjKickoff00001": "2026-01-19",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 560,
+      "fldPrjBuffer000001": 616.0,
+      "fldPrjSummary00001": "Fabricated summary for OD-01.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000002"
+      ],
+      "fldPrjRegion000001": [
+       "south"
+      ],
+      "fldPrjBudgetSum001": 80000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000005",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Intake Portal",
+      "fldPrjCode00000001": "OD-02",
+      "fldPrjColor0000001": "Crimson",
+      "fldPrjTags00000001": [
+       "test"
+      ],
+      "fldPrjKickoff00001": "2026-04-14",
+      "fldPrjEstimate0001": 910,
+      "fldPrjBuffer000001": 1001.0,
+      "fldPrjSummary00001": "Fabricated summary for OD-02.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000002"
+      ],
+      "fldPrjRegion000001": [
+       "south"
+      ],
+      "fldPrjBudgetSum001": 80000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000006",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Sample Tracking",
+      "fldPrjCode00000001": "ML-01",
+      "fldPrjColor0000001": "Blue",
+      "fldPrjKickoff00001": "2026-05-05",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 2000,
+      "fldPrjBuffer000001": 2200.0,
+      "fldPrjSummary00001": "Fabricated summary for ML-01.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000003"
+      ],
+      "fldPrjRegion000001": [
+       "East"
+      ],
+      "fldPrjBudgetSum001": 230000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000007",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Cold Storage",
+      "fldPrjCode00000001": "ML-02",
+      "fldPrjColor0000001": "Crimson",
+      "fldPrjTags00000001": [
+       "Design",
+       "Test"
+      ],
+      "fldPrjKickoff00001": "2026-06-20",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 15000,
+      "fldPrjBuffer000001": 16500.0,
+      "fldPrjSummary00001": "Fabricated summary for ML-02.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000003"
+      ],
+      "fldPrjRegion000001": [
+       "East"
+      ],
+      "fldPrjBudgetSum001": 230000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000008",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Bench Retrofit",
+      "fldPrjCode00000001": "ML-03",
+      "fldPrjColor0000001": "Green",
+      "fldPrjTags00000001": [
+       "Build"
+      ],
+      "fldPrjKickoff00001": "2026-07-01",
+      "fldPrjSummary00001": "Fabricated summary for ML-03.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000003"
+      ],
+      "fldPrjRegion000001": [
+       "East"
+      ],
+      "fldPrjBudgetSum001": 230000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000009",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Volunteer Hub",
+      "fldPrjCode00000001": "CO-01",
+      "fldPrjColor0000001": "Blue",
+      "fldPrjTags00000001": [
+       "Design"
+      ],
+      "fldPrjKickoff00001": "2026-08-11",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 75,
+      "fldPrjBuffer000001": 82.5,
+      "fldPrjSummary00001": "Fabricated summary for CO-01.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000004"
+      ],
+      "fldPrjRegion000001": [
+       "Central"
+      ],
+      "fldPrjBudgetSum001": 42000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000010",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "School Visits",
+      "fldPrjCode00000001": "CO-02",
+      "fldPrjColor0000001": "green",
+      "fldPrjTags00000001": [
+       "Test"
+      ],
+      "fldPrjKickoff00001": "2026-09-30",
+      "fldPrjEstimate0001": 120,
+      "fldPrjBuffer000001": 132.0,
+      "fldPrjSummary00001": "Fabricated summary for CO-02.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000004"
+      ],
+      "fldPrjRegion000001": [
+       "Central"
+      ],
+      "fldPrjBudgetSum001": 42000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000011",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Help Desk Setup",
+      "fldPrjCode00000001": "LS-01",
+      "fldPrjTags00000001": [
+       "Build"
+      ],
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 4300,
+      "fldPrjBuffer000001": 4730.0,
+      "fldPrjSummary00001": "Fabricated summary for LS-01.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000005"
+      ],
+      "fldPrjRegion000001": [
+       " West "
+      ],
+      "fldPrjBudgetSum001": 9000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    },
+    {
+     "id": "recDemoPrj0000012",
+     "createdTime": "2026-01-05T09:30:00.000Z",
+     "fields": {
+      "fldPrjName00000001": "Knowledge Base",
+      "fldPrjCode00000001": "LS-02",
+      "fldPrjColor0000001": "Red",
+      "fldPrjTags00000001": [
+       "Design",
+       "Build",
+       "Test"
+      ],
+      "fldPrjKickoff00001": "2026-11-02",
+      "fldPrjActive000001": true,
+      "fldPrjEstimate0001": 880,
+      "fldPrjBuffer000001": 968.0,
+      "fldPrjSummary00001": "Fabricated summary for LS-02.",
+      "fldPrjProgram00001": [
+       "recDemoPrg0000005"
+      ],
+      "fldPrjRegion000001": [
+       " West "
+      ],
+      "fldPrjBudgetSum001": 9000,
+      "fldPrjOwner0000001": {
+       "id": "usrDemo000000001",
+       "email": "owner@example.com",
+       "name": "Sample Owner"
+      },
+      "fldPrjCreated00001": "2026-01-05T09:30:00.000Z"
+     }
+    }
+   ]
+  }
+ ]
+}

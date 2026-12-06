@@ -1,0 +1,320 @@
+{
+ "tables": [
+  {
+   "id": "tblDemoPrograms0001",
+   "name": "Programs",
+   "primaryFieldId": "fldPrgName00000001",
+   "fields": [
+    {
+     "id": "fldPrgName00000001",
+     "name": "Program Name",
+     "type": "singleLineText"
+    },
+    {
+     "id": "fldPrgCode00000001",
+     "name": "Program Code",
+     "type": "singleLineText"
+    },
+    {
+     "id": "fldPrgRegion000001",
+     "name": "Region",
+     "type": "singleSelect",
+     "options": {
+      "choices": [
+       {
+        "id": "selDemo001",
+        "name": "North"
+       },
+       {
+        "id": "selDemo002",
+        "name": "South"
+       },
+       {
+        "id": "selDemo003",
+        "name": "East"
+       },
+       {
+        "id": "selDemo004",
+        "name": "West"
+       },
+       {
+        "id": "selDemo005",
+        "name": "Unknown"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fldPrgBudget000001",
+     "name": "Approved Budget",
+     "type": "currency",
+     "options": {
+      "precision": 2,
+      "symbol": "$"
+     }
+    },
+    {
+     "id": "fldPrgSpent0000001",
+     "name": "Spent",
+     "type": "currency",
+     "options": {
+      "precision": 2,
+      "symbol": "$"
+     }
+    },
+    {
+     "id": "fldPrgRemain000001",
+     "name": "Remaining",
+     "type": "formula",
+     "options": {
+      "formula": "{fldPrgBudget000001} - {fldPrgSpent0000001}",
+      "referencedFieldIds": [
+       "fldPrgBudget000001",
+       "fldPrgSpent0000001"
+      ],
+      "isValid": true
+     }
+    },
+    {
+     "id": "fldPrgLabel0000001",
+     "name": "Display Label",
+     "type": "formula",
+     "options": {
+      "formula": "CONCATENATE({fldPrgCode00000001}, \" - \", {fldPrgName00000001})",
+      "referencedFieldIds": [
+       "fldPrgCode00000001",
+       "fldPrgName00000001"
+      ],
+      "isValid": true
+     }
+    },
+    {
+     "id": "fldPrgWeek00000001",
+     "name": "Code Week",
+     "type": "formula",
+     "options": {
+      "formula": "WEEKNUM({fldPrgCode00000001})",
+      "referencedFieldIds": [
+       "fldPrgCode00000001"
+      ],
+      "isValid": true
+     }
+    },
+    {
+     "id": "fldPrgScore0000001",
+     "name": "Health Score",
+     "type": "formula"
+    },
+    {
+     "id": "fldPrgApproved0001",
+     "name": "Approved",
+     "type": "checkbox",
+     "options": {
+      "icon": "check",
+      "color": "greenBright"
+     }
+    },
+    {
+     "id": "fldPrgFunding00001",
+     "name": "Funding Sources",
+     "type": "multipleSelects",
+     "options": {
+      "choices": [
+       {
+        "id": "selDemo001",
+        "name": "Grant"
+       },
+       {
+        "id": "selDemo002",
+        "name": "Internal"
+       },
+       {
+        "id": "selDemo003",
+        "name": "Partner"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fldPrgNotes0000001",
+     "name": "Program Notes",
+     "type": "multilineText"
+    },
+    {
+     "id": "fldPrgProjects0001",
+     "name": "Projects",
+     "type": "multipleRecordLinks",
+     "options": {
+      "linkedTableId": "tblDemoProjects0001",
+      "prefersSingleRecordLink": false
+     }
+    },
+    {
+     "id": "fldPrgCount0000001",
+     "name": "Project Count",
+     "type": "count",
+     "options": {
+      "recordLinkFieldId": "fldPrgProjects0001",
+      "isValid": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "tblDemoProjects0001",
+   "name": "Projects",
+   "primaryFieldId": "fldPrjName00000001",
+   "fields": [
+    {
+     "id": "fldPrjName00000001",
+     "name": "Project Name",
+     "type": "singleLineText"
+    },
+    {
+     "id": "fldPrjCode00000001",
+     "name": "Project Code",
+     "type": "singleLineText"
+    },
+    {
+     "id": "fldPrjColor0000001",
+     "name": "Status Color",
+     "type": "singleSelect",
+     "options": {
+      "choices": [
+       {
+        "id": "selDemo001",
+        "name": "Red"
+       },
+       {
+        "id": "selDemo002",
+        "name": "Blue"
+       },
+       {
+        "id": "selDemo003",
+        "name": "Green"
+       },
+       {
+        "id": "selDemo004",
+        "name": "Crimson"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fldPrjTags00000001",
+     "name": "Delivery Tags",
+     "type": "multipleSelects",
+     "options": {
+      "choices": [
+       {
+        "id": "selDemo001",
+        "name": "Design"
+       },
+       {
+        "id": "selDemo002",
+        "name": "Build"
+       },
+       {
+        "id": "selDemo003",
+        "name": "Test"
+       }
+      ]
+     }
+    },
+    {
+     "id": "fldPrjKickoff00001",
+     "name": "Kickoff Date",
+     "type": "date",
+     "options": {
+      "dateFormat": {
+       "name": "iso",
+       "format": "YYYY-MM-DD"
+      }
+     }
+    },
+    {
+     "id": "fldPrjActive000001",
+     "name": "Is Active",
+     "type": "checkbox",
+     "options": {
+      "icon": "check",
+      "color": "greenBright"
+     }
+    },
+    {
+     "id": "fldPrjEstimate0001",
+     "name": "Estimate",
+     "type": "number",
+     "options": {
+      "precision": 2
+     }
+    },
+    {
+     "id": "fldPrjBuffer000001",
+     "name": "Estimate With Buffer",
+     "type": "formula",
+     "options": {
+      "formula": "ROUND({fldPrjEstimate0001} * 1.1, 2)",
+      "referencedFieldIds": [
+       "fldPrjEstimate0001"
+      ],
+      "isValid": true
+     }
+    },
+    {
+     "id": "fldPrjSummary00001",
+     "name": "Summary",
+     "type": "multilineText"
+    },
+    {
+     "id": "fldPrjProgram00001",
+     "name": "Program",
+     "type": "multipleRecordLinks",
+     "options": {
+      "linkedTableId": "tblDemoPrograms0001",
+      "prefersSingleRecordLink": true
+     }
+    },
+    {
+     "id": "fldPrjRegion000001",
+     "name": "Program Region",
+     "type": "multipleLookupValues",
+     "options": {
+      "isValid": true,
+      "recordLinkFieldId": "fldPrjProgram00001",
+      "fieldIdInLinkedTable": "fldPrgRegion000001"
+     }
+    },
+    {
+     "id": "fldPrjBudgetSum001",
+     "name": "Program Budget Total",
+     "type": "rollup",
+     "options": {
+      "isValid": true,
+      "recordLinkFieldId": "fldPrjProgram00001",
+      "fieldIdInLinkedTable": "fldPrgBudget000001",
+      "referencedFieldIds": []
+     }
+    },
+    {
+     "id": "fldPrjOwner0000001",
+     "name": "Owner",
+     "type": "singleCollaborator"
+    },
+    {
+     "id": "fldPrjCreated00001",
+     "name": "Created",
+     "type": "createdTime"
+    },
+    {
+     "id": "fldPrjFiles0000001",
+     "name": "Files",
+     "type": "multipleAttachments",
+     "options": {
+      "isReversed": false
+     }
+    }
+   ]
+  }
+ ]
+}

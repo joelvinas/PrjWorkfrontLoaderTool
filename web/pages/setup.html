@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Setup</h2>
+<section class="card">
+  <h3>Configuration</h3>
+  <p class="hint">Read from <code>config.json</code> in the working folder. Keys and tokens are never shown here.</p>
+  <div id="config"></div>
+</section>
+<section class="card">
+  <h3>Database</h3>
+  <div id="dbState"></div>
+  <div class="row">
+    <input id="dbPath" type="text" class="wide" aria-label="Database path" placeholder="db/loader.db" autocomplete="off">
+    <button id="btnConnect" type="button">Connect</button>
+    <button id="btnCreate" type="button">Create new database</button>
+  </div>
+  <div id="dbMsg" class="msg"></div>
+  <details><summary>Rows per table</summary><div id="counts"></div></details>
+</section>
+<section class="card">
+  <h3>Staging</h3>
+  <p class="hint">Source rows are staged in a temporary table that is dropped when a check or run ends. By default it is held in memory, so values never touch the disk.</p>
+  <label><input id="fileBacked" type="checkbox"> Use file-backed staging (for very large sources; this briefly puts values on disk)</label>
+  <div id="stagingMsg" class="msg"></div>
+</section>
+<section class="card">
+  <h3>Reference-data cache</h3>
+  <p class="hint">Portfolios, parent lists, custom forms, fields and options pulled from Workfront. Clearing it deletes only the tool's local copy.</p>
+  <button id="btnClear" type="button" class="danger">Clear the cache</button>
+  <div id="cacheMsg" class="msg"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/setup.js"></script>
+</body>
+</html>
