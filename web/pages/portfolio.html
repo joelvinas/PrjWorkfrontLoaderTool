@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolios and parent lists - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Portfolios and parent lists</h2>
+<section class="card">
+  <p class="hint">These names are kept in the tool's database so the drop-downs respond immediately. Workfront is only asked when you press Refresh.</p>
+  <div class="row"><button id="btnPortfolios" type="button" class="primary">Refresh portfolios</button><span id="portfolioInfo" class="hint"></span></div>
+  <div id="portfolioChanges"></div>
+  <div id="portfolios"></div>
+</section>
+<section class="card">
+  <h3>Other parent lists</h3>
+  <p class="hint">Programs and projects offered as parents on the definition page.</p>
+  <div class="row"><button type="button" data-code="PRGM">Refresh programs</button><span id="infoPRGM" class="hint"></span></div>
+  <div class="row"><button type="button" data-code="PROJ">Refresh projects</button><span id="infoPROJ" class="hint"></span></div>
+  <div class="row"><select id="taskProject" aria-label="Project whose tasks to list"></select><button type="button" data-code="TASK">Refresh that project's tasks</button><span id="infoTASK" class="hint"></span></div>
+  <div id="parentChanges"></div>
+  <div id="parents"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/portfolio.js"></script>
+</body>
+</html>
