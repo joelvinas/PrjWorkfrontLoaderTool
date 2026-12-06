@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field mapping - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Field mapping</h2>
+<div id="picker"></div>
+<div id="blockers"></div>
+<div id="banners"></div>
+<section class="card">
+  <div id="counts" class="row"></div>
+  <div class="row">
+    <button id="btnApply" type="button" class="primary">Apply</button>
+    <span id="applyMsg" class="msg"></span>
+    <span class="grow"></span>
+    <button id="btnSuggest" type="button">Suggest mapping</button>
+    <button id="btnDerived" type="button">Add derived field</button>
+    <button id="btnRevert" type="button">Revert unapplied changes</button>
+  </div>
+  <div id="grid"></div>
+  <div id="unsupported"></div>
+</section>
+<section class="card" id="builder" hidden>
+  <h3 id="builderTitle">Derived field (CONCAT)</h3>
+  <label class="field">Name of the derived field<input id="dName" type="text" autocomplete="off"></label>
+  <div id="parts"></div>
+  <div class="row"><span id="partPick"></span><button id="btnAddField" type="button">Add source field</button>
+    <input id="partText" type="text" aria-label="Fixed text" placeholder="fixed text"><button id="btnAddText" type="button">Add fixed text</button></div>
+  <div class="row">
+    <label class="field">Separator between parts<input id="dSep" type="text" value=" - "></label>
+    <label class="field">When a source field is empty<select id="dEmpty"><option value="skip">Skip the part and its separator</option><option value="keep">Keep it (the separators stay)</option></select></label>
+  </div>
+  <div class="row"><button id="btnPreview" type="button">Preview</button><button id="btnSaveDerived" type="button" class="primary">Save derived field</button><button id="btnCloseDerived" type="button">Close</button></div>
+  <div id="preview"></div>
+</section>
+<section class="card">
+  <h3>Download and upload the mapping</h3>
+  <p class="hint">An upload replaces the whole mapping of this definition after a preview. Stored option mappings are not part of this file; they have their own on the Option values page.</p>
+  <div class="row"><button id="btnCsv" type="button">Download CSV</button><label><input id="bom" type="checkbox" checked> with a byte order mark (for Excel)</label><button id="btnJson" type="button">Download JSON</button><span id="downloaded"></span></div>
+  <div class="row"><input id="upload" type="file" accept=".csv,.json" aria-label="Mapping file to upload"><button id="btnUpload" type="button">Preview the upload</button><button id="btnUndo" type="button">Undo last overwrite</button><span id="uploadMsg" class="msg"></span></div>
+</section>
+<section class="card"><h3>Next step</h3><div id="next" class="row"></div></section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/field-mapping.js"></script>
+</body>
+</html>

@@ -88,3 +88,5 @@ pre { background: #f0f2f6; padding: 8px 10px; border-radius: 6px; white-space: p
 .stat b { display: block; font-size: 18px; }
 .stat.red { border-color: var(--err); } .stat.yellow { border-color: #e0a100; } .stat.green { border-color: var(--ok); }
 @media (max-width: 800px) { .shell { flex-direction: column; } .sidenav { flex-basis: auto; } }
+
+tr.changed td { background: #fff8dc; }
