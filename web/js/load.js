@@ -36,7 +36,7 @@ async function refresh() {
   state = await get("/api/load/state?" + qs({ definition_id: definitionId }));
   blockers($("blockers"), state.definition.problems);
   drawChecks(); drawRuns();
-  const links = [["/crosswalk", "Crosswalk"], ["/field-validation", "Validation"]].filter(([p]) => onPage(p));
+  const links = [["/crosswalk", "Crosswalk"], ["/reconciliation", "Reconciliation list"], ["/field-validation", "Validation"]].filter(([p]) => onPage(p));
   fill($("next"), links.map(([p, text]) => el("a", { class: "btn", href: p + "?definition=" + definitionId, text })));
 }
 function poll(id) {
