@@ -96,8 +96,7 @@ function drawUnsupported() {
   draw();
   fill($("unsupported"), el("details", { class: "section" }, el("summary", {}, "⚠ ", el("b", { text: "Not supported for this migration (" + list.length + ")" }), el("span", { class: "sub", text: callout })),
     el("p", { class: "hint", text: "If a field is classed wrongly (for example it is really plain text in your file), change its class in the schema editor on the Source page." }),
-    el("div", { class: "row" }, filter), host, el("div", { id: "unsupportedExtra" })));
-  if (window.unsupportedExtra) window.unsupportedExtra($("unsupportedExtra"));
+    el("div", { class: "row" }, filter), host));
 }
 
 function draw() {

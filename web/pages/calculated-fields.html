@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculated fields - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Calculated fields</h2>
+<div id="picker"></div>
+<div id="blockers"></div>
+<section class="card">
+  <p>This page documents every calculated field of the source and what the same calculation looks like in Workfront when that can be known. Nothing on it is sent to Workfront, and nothing on it blocks a load.</p>
+  <p class="hint" id="steps"></p>
+  <div id="counts" class="row"></div>
+  <div class="row"><button id="btnApply" type="button" class="primary">Apply decisions</button><span id="applyMsg" class="msg"></span><span class="grow"></span>
+    <button id="btnReport" type="button">Download the report (CSV and HTML)</button><label><input id="bom" type="checkbox" checked> CSV with a byte order mark</label></div>
+  <div id="files" class="row"></div>
+</section>
+<div id="rows"></div>
+<section class="card">
+  <details><summary>Known conversions (the fixed table; every Workfront name is provisional until tested in a sandbox)</summary><div id="conversions"></div></details>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/calculated-fields.js"></script>
+</body>
+</html>
