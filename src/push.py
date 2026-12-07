@@ -8,6 +8,7 @@ import core
 import crosswalk
 import definitions
 import engine
+import parents
 import refdata
 import sources
 import validation
@@ -87,12 +88,6 @@ def create_body(definition, forms, prepared):
     return body
 
 
-def fixed_parent(definition):
-    if (definition["parent_mode"] or "") == "fixed" and definition["parent_obj_id"]:
-        return (definition["parent_obj_type"], definition["parent_obj_id"])
-    return None
-
-
 # --------------------------------------------------------------------------
 # Preflight
 # --------------------------------------------------------------------------
@@ -112,6 +107,9 @@ def inspect(definition_id):
     def check(ok, good, bad, href=None):
         checks.append({"ok": bool(ok), "message": good if ok else bad, "href": None if ok or not href else "%s?definition=%d" % (href, definition_id)})
         return bool(ok)
+
+    def note(message, href="/definition"):
+        checks.append({"ok": True, "warn": True, "message": message, "href": "%s?definition=%d" % (href, definition_id)})
     host, cfg = environment()
     with core.db() as conn:
         definition = definitions.get(conn, definition_id)
@@ -143,30 +141,19 @@ def inspect(definition_id):
         job.forms = definitions.forms_of(conn, definition["definition_id"])
     with sources.open_staging(job.plan.source, job.plan.source_fields) as stage:
         job.records, job.total = engine.read(job.plan, stage)
+        job.all_keys = {definitions.source_key(job.definition, job.plan.source, stage, rid, values) for rid, values in stage.records()}
     engine.settle_dates(job.plan, job.records)
     job.source_table = crosswalk.source_table_of(job.plan.source)
     keys = [r.key for r in job.records]
     empty, doubled = sum(1 for k in keys if k is None), len(keys) - len(set(keys)) - max(0, sum(1 for k in keys if k is None) - 1)
     check(not empty and doubled <= 0, "Every selected record has its own key.", "%d record(s) have no key and %d share a key with another record." % (empty, max(0, doubled)), "/field-validation")
-    resolve_parents(job, check)
     with core.db() as conn:
         present = crosswalk.keys_present(conn, host, job.source_table, definition["obj_code"])
     job.waiting = [r for r in job.records if r.key is not None and not crosswalk.is_present(present, r.key)]
     job.in_crosswalk = sum(1 for r in job.records if r.key is not None) - len(job.waiting)
+    job.projects = {}                     # parent task ID -> its project, as read during a run
+    parents.prepare(job, check, note)
     return checks, job
-
-
-def resolve_parents(job, check):
-    """Fill job.parents: {record_id: parent or None} and job.order (the records in the order they must be loaded)."""
-    mode = job.definition["parent_mode"] or ""
-    job.parents, job.parent_problems = {}, {}
-    if mode == "file":
-        check(False, "", "Loading with a relationship file is not available yet.", "/definition")
-        return
-    parent = fixed_parent(job.definition)
-    if parent and parent[0] == "TASK":
-        check(False, "", "A fixed parent task is not supported: use a relationship file, or a project as the parent.", "/definition")
-    job.parents = {r.record_id: parent for r in job.records}
 
 
 # --------------------------------------------------------------------------
@@ -190,15 +177,18 @@ def send_record(job, run_id, position, record):
         if crosswalk.find(conn, job.environment, job.source_table, record.key, code):
             return "skipped", None
     prepared = prepare_record(job.plan, record, key)
-    parent, why = parent_for(job, record, run_id)
-    prepared.parent = parent
+    systemic_read = None
+    try:
+        prepared.parent, why = parents.resolve(job, record, run_id)
+    except core.ApiError as e:
+        why, systemic_read = "the parent could not be read: " + e.message, e.message if e.systemic else None
     if why:
         prepared.problems.append(why)
     if prepared.problems:
         with core.write_lock(), core.db() as conn:
             _row(conn, run_id, position, key, "blocked", error="Not sent. " + "; ".join(prepared.problems))
             _count(conn, run_id, "rows_blocked")
-        return "blocked", None
+        return "blocked", systemic_read
     with core.write_lock(), core.db() as conn:
         _row(conn, run_id, position, key, "pending")
     try:
@@ -257,11 +247,6 @@ def finish_object(job, code, obj_id, prepared, run_id):
     return failed, errors if failed else [], None
 
 
-def parent_for(job, record, run_id):
-    """(parent or None, why it cannot be sent or None)."""
-    return job.parents.get(record.record_id), job.parent_problems.get(record.record_id)
-
-
 def run_records(job, run_id, chosen, stop_record, stop_field, cancel):
     status, reason = "finished", None
     try:
@@ -276,7 +261,7 @@ def run_records(job, run_id, chosen, stop_record, stop_field, cancel):
             if systemic:
                 status, reason = "stopped", "Stopped on a systemic error: " + systemic
                 break
-            if outcome in ("failed", "blocked") and stop_record:
+            if outcome == "failed" and stop_record:
                 status, reason = "stopped", "Stopped on a failed record, as set for this run."
                 break
             if outcome == "partial" and stop_field:
@@ -398,10 +383,8 @@ def api_preview(body):
         return {"record": None}
     record = job.waiting[0]
     prepared = prepare_record(job.plan, record, record.key)
-    prepared.parent, why = parent_for(job, record, None)
-    if prepared.parent and prepared.parent[0] == "TASK" and len(prepared.parent) < 3:
-        prepared.parent = prepared.parent + ("(the parent task's project)",)
-    return {"record": record.key, "create": create_body(job.definition, job.forms, prepared) if not why else prepared.native,
+    prepared.parent, why = parents.resolve(job, record, None)
+    return {"record": record.key, "create": create_body(job.definition, job.forms, prepared),
             "forms": [f["category_id"] for f in job.forms] if len(job.forms) > 1 else None, "values": dict(prepared.custom),
             "problems": prepared.problems + ([why] if why else [])}
 

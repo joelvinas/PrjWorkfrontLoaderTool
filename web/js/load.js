@@ -4,7 +4,7 @@ const COLOR = { created: "green", partial: "yellow", failed: "red", blocked: "re
 const onPage = (p) => !PAGES_AVAILABLE || PAGES_AVAILABLE.includes(p);
 
 function drawChecks() {
-  fill($("checks"), el("ul", { class: "checks" }, state.checks.map((c) => el("li", { class: c.ok ? "ok" : "bad" }, tag(c.ok ? "ok" : "stop", c.ok ? "green" : "red"), " " + c.message + " ", c.href ? el("a", { href: c.href, text: "Fix it" }) : null))));
+  fill($("checks"), el("ul", { class: "checks" }, state.checks.map((c) => el("li", { class: c.ok ? "ok" : "bad" }, tag(c.warn ? "note" : c.ok ? "ok" : "stop", c.warn ? "yellow" : c.ok ? "green" : "red"), " " + c.message + " ", c.href ? el("a", { href: c.href, text: c.warn ? "Look" : "Fix it" }) : null))));
   fill($("numbers"), state.waiting === undefined ? null : [tag("records in the file: " + num(state.total)), tag("selected: " + num(state.selected)), tag("already in the crosswalk: " + num(state.in_crosswalk), "green"),
     tag("waiting: " + num(state.waiting), "blue"), tag("crosswalk table: " + state.source_table)]);
   fill($("plan"), el("ol", {}, state.plan.map((s) => el("li", { text: s }))));
