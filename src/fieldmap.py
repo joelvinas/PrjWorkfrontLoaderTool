@@ -552,7 +552,29 @@ def api_undo(body):
         return dict(state(conn, definitions.get(conn, did)), restored=diff)
 
 
+# --------------------------------------------------------------------------
+# The list of not-supported fields: a deliverable
+# --------------------------------------------------------------------------
+UNSUPPORTED_COLUMNS = ["source_uid", "source_field_name", "source_field_type", "linked_record_field", "looks_up_table", "looks_up_field", "rollup_function", "reason", "report_date"]
+
+
+def unsupported_csv(conn, definition, bom=False, date=None):
+    """Field metadata only, never record values: every source field that is not carried over, with what the schema says it looks up."""
+    date = date or core.utc_today()
+    _rows, found = source_rows(conn, definition)
+    lines = [[f["source_uid"], f["name"], f["type_words"], f["lookup_link_field"] or "", f["lookup_table"] or "", f["lookup_field"] or "", f["rollup_function"] or "",
+              f["unsupported_reason"] or "", date] for f in sorted(found, key=lambda f: (f["name"], f["source_uid"]))]
+    return core.csv_text(UNSUPPORTED_COLUMNS, lines, bom=bom).encode("utf-8")
+
+
+def api_unsupported(body):
+    with core.db() as conn:
+        definition = _definition(conn, body)
+        data = unsupported_csv(conn, definition, bool(body.get("bom")))
+    return core.write_export("not_supported_%s_%s.csv" % (core.safe_stem(definition["name"]), core.stamp()), data)
+
+
 GET_ROUTES = {"/api/fieldmap": api_state}
 POST_ROUTES = {"/api/fieldmap/suggest": api_suggest, "/api/fieldmap/apply": api_apply, "/api/fieldmap/derived/save": api_derived_save,
                "/api/fieldmap/derived/delete": api_derived_delete, "/api/fieldmap/derived/preview": api_preview, "/api/fieldmap/download": api_download,
-               "/api/fieldmap/upload": api_upload, "/api/fieldmap/undo": api_undo}
+               "/api/fieldmap/upload": api_upload, "/api/fieldmap/undo": api_undo, "/api/fieldmap/unsupported": api_unsupported}
