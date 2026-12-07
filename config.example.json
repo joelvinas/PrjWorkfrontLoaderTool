@@ -1,0 +1,15 @@
+{
+  "workfront": {
+    "base_url": "https://YOURCOMPANY.sb01.workfront.com",
+    "api_version": "v21.0",
+    "api_key": "PASTE_WORKFRONT_API_KEY_HERE",
+    "requests_per_second": 5,
+    "production": false,
+    "allow_push": false
+  },
+  "airtable": {
+    "token": "",
+    "base_id": ""
+  },
+  "db_path": "db/loader.db"
+}

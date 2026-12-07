@@ -1,0 +1,20 @@
+# Secrets and local data: never commit these
+config.json
+db/
+data_input/
+manifest/
+exports/
+out/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Scratch space and the demo workspace
+/tmp/
+
+# Python
+__pycache__/
+*.pyc

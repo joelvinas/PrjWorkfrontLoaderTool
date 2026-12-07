@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API call log - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>API call log</h2>
+<section class="card">
+  <p class="hint">Every Workfront and Airtable call, newest first (the last 500). No keys, no query strings, no request bodies and no record values are recorded.</p>
+  <div class="row">
+    <select id="system" aria-label="System"><option value="">Both systems</option><option value="workfront">Workfront</option><option value="airtable">Airtable</option></select>
+    <label><input id="failures" type="checkbox"> Failures only</label>
+    <button id="btnReload" type="button">Reload</button>
+    <span id="totals" class="hint"></span>
+  </div>
+  <div id="log"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/log.js"></script>
+</body>
+</html>
