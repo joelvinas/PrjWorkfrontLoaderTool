@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option values - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Option values</h2>
+<div id="picker"></div>
+<div id="blockers"></div>
+<div id="banners"></div>
+<section class="card">
+  <p>The values the fixed rules could not resolve, each listed once. Choose the destination option for each, then Apply. There is no "load as empty" and nothing is suggested: a value with no comparable option is mapped to an existing option, or to one you add in Workfront and then refresh.</p>
+  <p class="hint">These mappings are the only source values the tool stores, and only for values it could not resolve itself.</p>
+  <div class="row"><button id="btnApply" type="button" class="primary">Apply</button><span id="applyMsg" class="msg"></span><span class="grow"></span>
+    <button id="btnAgain" type="button">Read the file again</button><button id="btnFlagged" type="button" class="danger small">Remove flagged</button></div>
+</section>
+<div id="fields"></div>
+<section class="card">
+  <h3>Download and upload (call-outs only)</h3>
+  <p class="hint">The file holds source values: it is your own export, written to the export folder. An upload replaces the stored mappings of this definition; an empty file (or only the header) removes them all, after you confirm.</p>
+  <div class="row"><button id="btnCsv" type="button">Download CSV</button><label><input id="bom" type="checkbox" checked> with a byte order mark (for Excel)</label><button id="btnJson" type="button">Download JSON</button><span id="downloaded"></span></div>
+  <div class="row"><input id="upload" type="file" accept=".csv,.json" aria-label="Option mapping file to upload"><button id="btnUpload" type="button">Preview the upload</button><span id="uploadMsg" class="msg"></span></div>
+</section>
+<section class="card"><div class="row"><a class="btn" id="toValidation" href="/field-validation">Validate the data</a><a class="btn" id="toMapping" href="/field-mapping">Back to field mapping</a></div></section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/options-mapping.js"></script>
+</body>
+</html>
