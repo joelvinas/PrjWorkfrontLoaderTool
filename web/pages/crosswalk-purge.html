@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosswalk purge - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Crosswalk purge</h2>
+<section class="card">
+  <div class="note info">Purge removes rows from the tool's own database. It sends no request to Workfront at all: nothing there is changed or deleted. Use it after you deleted an object in Workfront yourself. A later load treats a purged record as new and would create it again.</div>
+  <div id="selection"></div>
+  <div class="row" id="fileRow"><label class="field">Purge file (the crosswalk template, or a downloaded crosswalk with only the rows to remove)<input id="file" type="file" accept=".csv,.json"></label></div>
+  <div class="row"><label><input id="includeLoaded" type="checkbox"> Include rows written by a load (otherwise only rows entered by hand)</label></div>
+  <div class="row"><button id="btnDry" type="button" class="primary">Dry run (nothing is deleted)</button><button id="btnReport" type="button" disabled>Download the report</button><span id="msg" class="msg" aria-live="polite"></span></div>
+  <div id="result"></div>
+  <div class="row"><button id="btnPurge" type="button" class="danger" hidden>Purge...</button></div>
+</section>
+<section class="card">
+  <h3>Earlier purges</h3>
+  <div id="history"></div>
+  <div class="row"><button id="btnUndo" type="button">Undo the last purge</button><button id="btnClear" type="button">Clear the kept snapshots</button><a href="/crosswalk">Back to the crosswalk</a></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/crosswalk-purge.js"></script>
+</body>
+</html>

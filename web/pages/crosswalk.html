@@ -22,6 +22,7 @@
   <p>One row per source record per Workfront object: written by a load, or asserted by a person through an upload. A record with a row here is never created again and never updated. Keys, IDs and statuses only.</p>
   <div class="row" id="filters"></div>
   <div class="row"><label class="field">Source key or Workfront ID contains<input id="text" type="text" autocomplete="off"></label><button id="btnSearch" type="button">Search</button><button id="btnClear" type="button">Clear the filters</button></div>
+  <div class="row"><label><input id="editing" type="checkbox"> Allow editing (row actions). Upload and Purge have their own steps and do not need this.</label></div>
   <div id="counts" class="row"></div>
   <div id="grid"></div>
   <div id="pager" class="row"></div>
@@ -30,7 +31,31 @@
   <h3>By definition and run</h3>
   <div id="summary"></div>
 </section>
-<div id="extra"></div>
+<section class="card">
+  <h3>Download</h3>
+  <p class="hint">Takes the rows the filters above show; clear them for the whole table. Keys are quoted, but saving the file again from Excel can still drop leading zeros.</p>
+  <div class="row"><label class="field">Format<select id="format"><option value="csv">CSV</option><option value="json">JSON</option></select></label>
+    <label><input id="bom" type="checkbox"> Byte order mark, for Excel</label>
+    <button id="btnDownload" type="button">Download</button><a class="btn" href="/api/crosswalk/template.csv">Download template</a><a class="btn" id="toPurge" href="/crosswalk/purge">Send these rows to Purge</a></div>
+  <div id="downloadMsg" class="msg"></div>
+</section>
+<section class="card">
+  <h3>Upload (adds relationships; nothing is applied before you see the difference)</h3>
+  <div class="row"><label class="field">File (CSV or JSON)<input id="file" type="file" accept=".csv,.json"></label></div>
+  <div class="row" role="radiogroup" aria-label="Mode">
+    <label><input type="radio" name="mode" value="add" checked> Add new only</label>
+    <label><input type="radio" name="mode" value="update"> Add and update</label>
+  </div>
+  <div class="row">
+    <label><input id="verify" type="checkbox"> Check each new or changed ID against Workfront (read-only)</label>
+    <label><input id="olderToo" type="checkbox"> Overwrite even where the file's row is older</label>
+    <label><input id="override" type="checkbox"> Accept rows written for another host, as rows of this one</label>
+  </div>
+  <div class="row"><button id="btnPreview" type="button" class="primary">Preview the difference</button><button id="btnRejects" type="button" disabled>Download the rejected rows</button><span id="uploadMsg" class="msg" aria-live="polite"></span></div>
+  <div id="diff"></div>
+  <div class="row"><button id="btnApply" type="button" class="primary" hidden>Apply the import</button></div>
+  <div id="lastChange" class="row"></div>
+</section>
 </main>
 </div>
 </div>

@@ -153,6 +153,9 @@ for _ in range(300):
 stored = t.ok_get("/api/crosswalk?obj_code=PROJ")["rows"]
 t.check("a hashed load stores only the hash of the key", len(stored) == 1 and stored[0]["source_key"].startswith("sha256:") and "recDemoPrg" not in stored[0]["source_key"], (view, stored))
 t.check("and the record is not loaded again", t.ok_get("/api/load/state?definition_id=%d" % d3)["in_crosswalk"] == 1)
+code, body = t.post("/api/crosswalk/block", {"crosswalk_id": cross[0]["crosswalk_id"], "confirm": True})
+t.check("the crosswalk is read-only until editing is turned on", code == 409 and "read-only" in body["error"], body)
+t.ok_post("/api/crosswalk/editing", {"on": True})
 code, body = t.post("/api/crosswalk/block", {"crosswalk_id": cross[0]["crosswalk_id"]})
 t.check("marking blocked asks first", body.get("needs_confirm"))
 t.ok_post("/api/crosswalk/block", {"crosswalk_id": cross[0]["crosswalk_id"], "confirm": True})

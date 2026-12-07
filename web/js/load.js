@@ -38,7 +38,6 @@ async function refresh() {
   drawChecks(); drawRuns();
   const links = [["/crosswalk", "Crosswalk"], ["/field-validation", "Validation"]].filter(([p]) => onPage(p));
   fill($("next"), links.map(([p, text]) => el("a", { class: "btn", href: p + "?definition=" + definitionId, text })));
-  if (window.loadExtra) window.loadExtra($("next"), definitionId);
 }
 function poll(id) {
   clearTimeout(timer);
