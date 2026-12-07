@@ -90,3 +90,6 @@ pre { background: #f0f2f6; padding: 8px 10px; border-radius: 6px; white-space: p
 @media (max-width: 800px) { .shell { flex-direction: column; } .sidenav { flex-basis: auto; } }
 
 tr.changed td { background: #fff8dc; }
+
+pre { background: #f4f5f8; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.result { background: var(--okbg); }
