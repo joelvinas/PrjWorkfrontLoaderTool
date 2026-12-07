@@ -35,7 +35,7 @@ function block(r) {
       el("details", {}, el("summary", { text: "Rules used (" + r.rules.length + ")" }), el("ul", {}, r.rules.map((x) => el("li", { text: x })))),
       r.warnings.length ? note("warn", el("ul", {}, r.warnings.map((x) => el("li", { text: x })))) : null) : null,
     r.fields_used.length ? table(["Field used", "Mapped to"], r.fields_used.map((u) => el("tr", {}, td(el("span", { class: "primaryname", text: u.name }), el("span", { class: "sub" }, el("code", { text: u.source_uid }))),
-      td(u.target ? place(u.target) : el("span", { text: "not mapped: it " + u.reason })))), { plain: true }) : null,
+      td(u.target ? place(u.target) : el("span", { text: "it " + u.reason })))), { plain: true }) : null,
     r.stored_statement ? note("info", r.stored_statement) : null,
     el("div", { class: "row" }, el("label", {}, "Decision: ", decision), el("span", { class: "grow" }, noteBox)));
 }

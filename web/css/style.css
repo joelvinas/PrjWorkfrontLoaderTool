@@ -58,7 +58,10 @@ table.grid { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 table.grid th, table.grid td { border-bottom: 1px solid var(--line); padding: 5px 8px; text-align: left; vertical-align: top; }
 table.grid th { background: #f0f2f6; position: sticky; top: 0; z-index: 2; font-weight: 600; }
 table.grid td.num, table.grid th.num { text-align: right; font-variant-numeric: tabular-nums; }
-table.grid td { overflow-wrap: anywhere; }
+table.grid td { overflow-wrap: break-word; }                       /* never narrows a column into the middle of a word */
+table.grid code { overflow-wrap: normal; }
+table.grid code.path { display: inline-block; min-width: 18em; overflow-wrap: anywhere; }
+table.grid button, table.grid a.btn { white-space: nowrap; }
 tr.green td:first-child { box-shadow: inset 4px 0 0 var(--ok); }
 tr.yellow td:first-child, tr.amber td:first-child { box-shadow: inset 4px 0 0 #e0a100; }
 tr.red td:first-child { box-shadow: inset 4px 0 0 var(--err); }

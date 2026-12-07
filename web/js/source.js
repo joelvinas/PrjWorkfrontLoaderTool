@@ -8,7 +8,7 @@ function drawFiles() {
     overview.files.map((f) => el("tr", {}, td(f.name), tdn(fmtBytes(f.size)), td(when(f.modified_at)), td(el("code", { text: shortSha(f.sha256) })), td(button("Choose", (ev) => act(ev.target, () => choose(f.path)), "small")))),
     { empty: "No CSV or JSON files yet. Put files in the folder above and press Rescan.", label: "Data files" }));
   fill($("sources"), table(["Label", "Table", "File", "Schema from", { text: "Records", num: true }, "File state", ""],
-    overview.sources.map((s) => el("tr", { class: s.status.state === "same" ? "green" : "red" }, td(s.label), td(s.table_name || ""), td(el("code", { text: s.file_path })), td(s.schema_origin.replace("_", " ")), tdn(num(s.record_count)),
+    overview.sources.map((s) => el("tr", { class: s.status.state === "same" ? "green" : "red" }, td(s.label), td(s.table_name || ""), td(el("code", { class: "path", text: s.file_path })), td(s.schema_origin.replace("_", " ")), tdn(num(s.record_count)),
       td(s.status.state === "same" ? tag("unchanged", "green") : tag(s.status.message, "red")), td(button("Open", (ev) => act(ev.target, () => open_(s.source_id)), "small")))),
     { empty: "No source loaded yet.", label: "Sources" }));
 }

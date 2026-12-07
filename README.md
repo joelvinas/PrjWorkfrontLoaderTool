@@ -20,7 +20,7 @@ Run `start-demo.bat`, or `python src/server.py --demo`, and open http://127.0.0.
 
     python test/run_regression.py
 
-Every suite runs in a throwaway copy of the project against mock Workfront and mock Airtable servers. Browser tests are skipped when Playwright is not installed.
+Every suite runs in a throwaway copy of the project against mock Workfront and mock Airtable servers. Browser tests are skipped when Playwright is not installed. `walkthrough_ui_test` clicks the whole flow through in a browser; set `UI_SHOTS` to a folder to keep screenshots.
 
 ## Layout and rules
 

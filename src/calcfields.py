@@ -231,11 +231,16 @@ def api_apply(body):
 # --------------------------------------------------------------------------
 # The report: CSV and HTML from the same rows
 # --------------------------------------------------------------------------
+def not_mapped(reason):
+    """The report's words for a field without a target: "not mapped", with the reason when it is another one."""
+    return "not mapped" if reason == "is not mapped" else "not mapped (it %s)" % reason
+
+
 def csv_rows(rows, date):
     out = []
     for r in rows:
         used = "; ".join("%s (%s)" % (u["name"], u["source_uid"]) for u in r["fields_used"])
-        mapped_to = "; ".join("%s: %s" % (u["name"], where(u["target"]) if u["target"] else "not mapped (%s)" % u["reason"]) for u in r["fields_used"])
+        mapped_to = "; ".join("%s: %s" % (u["name"], where(u["target"]) if u["target"] else not_mapped(u["reason"])) for u in r["fields_used"])
         out.append([r["source_uid"], r["name"], r["airtable"] or NO_CALCULATION, OUTCOMES[r["outcome"]], r["workfront"] or "", used, mapped_to,
                     where(r["stored_as_value"]) if r["stored_as_value"] else "", r["reason"], DECISIONS[r["decision"]], r["note"], date])
     return out
@@ -278,7 +283,7 @@ def html_report(definition, source, rows, unsupported, date):
         out.append("<p><b>Outcome:</b> %s. %s</p>" % (_e(OUTCOMES[r["outcome"]]), _e(r["reason"])))
         if r["workfront"]:
             out.append("<p>Workfront calculation:</p><pre>%s</pre><p>%s</p><ul>%s</ul>" % (_e(r["workfront"]), _e(RESTATED), "".join("<li>%s</li>" % _e(x) for x in r["rules"] + r["warnings"])))
-        out.append("<p>Fields used:</p>" + _table(["Source field", "Mapped to"], [[u["name"], where(u["target"]) if u["target"] else "not mapped: it %s" % u["reason"]] for u in r["fields_used"]]))
+        out.append("<p>Fields used:</p>" + _table(["Source field", "Mapped to"], [[u["name"], where(u["target"]) if u["target"] else "it %s" % u["reason"]] for u in r["fields_used"]]))
         if r["stored_statement"]:
             out.append('<p class="stored">%s</p>' % _e(r["stored_statement"]))
         out.append("<p><b>Decision:</b> %s%s</p></div>" % (_e(DECISIONS[r["decision"]]), "<br><b>Note:</b> %s" % _e(r["note"]) if r["note"] else ""))
