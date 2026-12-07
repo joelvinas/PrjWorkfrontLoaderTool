@@ -32,3 +32,11 @@ def airtable_source(table_id):
 
 def csv_source(name="tasks.csv"):
     return t.ok_post("/api/source/create", {"path": data_path(name), "origin": "inferred"})
+
+
+def definition(obj_code, source_id, forms=(), name=None, **extra):
+    """Save a definition; the first form listed is primary."""
+    body = {"name": name or "Load " + obj_code, "obj_code": obj_code, "source_id": source_id,
+            "forms": [{"category_id": FORM[f], "is_primary": i == 0} for i, f in enumerate(forms)]}
+    body.update(extra)
+    return t.ok_post("/api/definition/save", body)["definition"]
