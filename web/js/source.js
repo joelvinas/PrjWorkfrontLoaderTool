@@ -102,7 +102,19 @@ function grid() {
   });
   fill($("schemaGrid"), table(["Field", "Type", "Class", "Discard", "Formula or lookup", "Why this type"], rows, { label: "Schema editor" }));
 }
-initPage(async () => {
+async function importSchema() {
+  const d = await post("/api/airtable/import", {});
+  $("airtablePath").value = d.manifest;
+  $("airtableText").value = "";
+  fill($("schemaTable"), d.tables.map((t) => el("option", { value: t.table_id, text: t.name + " (" + t.field_count + " fields)" })));
+  matchTable();
+  fill($("importMsg"), note("ok", "Imported the schema of base " + d.base_id + ": " + d.tables.length + " table(s), saved to " + d.manifest + " (SHA-256 fingerprint " + shortSha(d.sha256) + "). Pick the table, then Load schema.",
+    d.previous_kept_as ? el("div", { text: "The earlier manifest was kept as " + d.previous_kept_as }) : null));
+}
+initPage(async (status) => {
+  fill($("importHost"), el("div", { class: "row" }, button("Import schema from Airtable", (ev) => act(ev.target, importSchema), "primary", { id: "btnImport", disabled: !status.config.airtable_token }),
+    el("span", { class: "hint", text: status.config.airtable_token ? "One read-only call for the tables of base " + (status.config.airtable_base_id || "(not set)") + ". No records are fetched." : "To use this, put an Airtable token and base ID in config.json." })),
+    el("div", { id: "importMsg" }));
   await rescan();
   document.querySelectorAll("input[name=origin]").forEach((r) => r.addEventListener("change", routes));
   $("btnRescan").addEventListener("click", (ev) => act(ev.target, rescan));
