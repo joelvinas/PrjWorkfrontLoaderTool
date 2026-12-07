@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field validation - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Field validation</h2>
+<div id="picker"></div>
+<div id="blockers"></div>
+<section class="card">
+  <div class="row"><button id="btnRun" type="button" class="primary">Run check</button><button id="btnOptions" type="button">Refresh all options</button><span id="runMsg" class="msg"></span></div>
+  <p class="hint">The check reads the data file, converts every selected record by the fixed rules and keeps only counts. Nothing is sent to Workfront; options and forms are read from it when needed.</p>
+  <div id="summary"></div>
+</section>
+<section class="card">
+  <div class="row"><button id="btnApply" type="button" class="primary">Apply converter settings</button><span id="applyMsg" class="msg"></span></div>
+  <div id="grid"></div>
+</section>
+<section class="card">
+  <h3>Report</h3>
+  <p class="hint">One row per problem occurrence with the field, the record's key and an issue code, after a summary of the counts. It is written to the export folder.</p>
+  <div class="row"><button id="btnReport" type="button">Download report (CSV)</button><label><input id="values" type="checkbox"> include values</label><label><input id="bom" type="checkbox" checked> with a byte order mark</label><span id="reportFile"></span></div>
+</section>
+<section class="card"><div class="row" id="next"></div></section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/field-validation.js"></script>
+</body>
+</html>
