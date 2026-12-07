@@ -80,6 +80,7 @@ initPage(async () => {
   $("btnStart").addEventListener("click", () => act(null, start));
   $("btnCancel").addEventListener("click", (ev) => act(ev.target, async () => { await post("/api/load/cancel", { run_id: state.active_run }); setMsg("runMsg", "Cancelling after the record in flight...", "warn"); }));
   $("btnPreview").addEventListener("click", (ev) => act(ev.target, preview));
+  $("btnPackage").addEventListener("click", (ev) => act(ev.target, async () => offerFile("packageMsg", await post("/api/deliverables", { definition_id: definitionId }))));
   $("btnRecheck").addEventListener("click", (ev) => act(ev.target, refresh));
   await definitionPicker($("picker"), load);
 });
