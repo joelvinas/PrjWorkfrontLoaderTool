@@ -145,6 +145,12 @@ def scrub(text):
     return _KEY_PARAM_RE.sub(r"\1=[hidden]", s)
 
 
+def push_allowed(cfg):
+    """A push may go to this machine (the mock) at any time; to any other host only when config.json says allow_push true."""
+    wf = cfg["workfront"]
+    return bool(wf["base_url"]) and (is_local_url(wf["base_url"]) or wf.get("allow_push") is True)
+
+
 # --------------------------------------------------------------------------
 # Database
 # --------------------------------------------------------------------------

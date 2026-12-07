@@ -14,6 +14,8 @@ from urllib.parse import parse_qs, urlparse
 
 import core
 from core import AppError, Download
+import crosswalk
+import push
 import validation
 import optionsmap
 import calcfields
@@ -533,14 +535,8 @@ def api_status(_q):
             "export_folder": core.export_dir(), "manifest_folder": core.manifest_dir(),
             "config": {"problem": problem, "workfront_url": wf["base_url"], "host": core.workfront_host(cfg), "api_version": wf["api_version"],
                        "workfront_key": bool(wf["api_key"]), "production": bool(wf.get("production")),
-                       "push_allowed": push_allowed(cfg), "airtable_token": bool(at["token"]), "airtable_base_id": at["base_id"]},
+                       "push_allowed": core.push_allowed(cfg), "airtable_token": bool(at["token"]), "airtable_base_id": at["base_id"]},
             "db": db_info, "staging": {"file_backed": file_backed}}
-
-
-def push_allowed(cfg):
-    """A push may go to this machine (the mock) at any time; to any other host only when config.json says allow_push true."""
-    wf = cfg["workfront"]
-    return bool(wf["base_url"]) and (core.is_local_url(wf["base_url"]) or wf.get("allow_push") is True)
 
 
 def api_db_connect(body):
@@ -611,14 +607,14 @@ HTML = "text/html; charset=utf-8"
 JS = "application/javascript; charset=utf-8"
 CSS = "text/css; charset=utf-8"
 # Fixed list: a request path maps to one named file under web/. Nothing from the request is ever joined into a file path.
-PAGES = {"/": "setup", "/setup": "setup", "/log": "log", "/portfolio": "portfolio", "/custom-forms": "custom-forms", "/source": "source", "/definition": "definition", "/field-mapping": "field-mapping", "/calculated-fields": "calculated-fields", "/options-mapping": "options-mapping", "/field-validation": "field-validation"}
+PAGES = {"/": "setup", "/setup": "setup", "/log": "log", "/portfolio": "portfolio", "/custom-forms": "custom-forms", "/source": "source", "/definition": "definition", "/field-mapping": "field-mapping", "/calculated-fields": "calculated-fields", "/options-mapping": "options-mapping", "/field-validation": "field-validation", "/load": "load", "/crosswalk": "crosswalk"}
 STATIC = {path: ("pages/%s.html" % name, HTML) for path, name in PAGES.items()}
 STATIC.update({"/%s.js" % name: ("js/%s.js" % name, JS) for name in set(PAGES.values())})
 STATIC.update({"/style.css": ("css/style.css", CSS), "/common.js": ("js/common.js", JS)})
 
 GET_ROUTES = {"/api/status": api_status, "/api/calllog": api_calllog, "/api/export/file": api_export_file}
 POST_ROUTES = {"/api/db/connect": api_db_connect, "/api/db/create": api_db_create, "/api/cache/clear": api_cache_clear, "/api/staging/settings": api_staging_settings}
-PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation]
+PAGE_MODULES = [refdata, sources, airtablemeta, definitions, fieldmap, calcfields, optionsmap, validation, push, crosswalk]
 for _m in PAGE_MODULES:
     GET_ROUTES.update(getattr(_m, "GET_ROUTES", {}))
     POST_ROUTES.update(getattr(_m, "POST_ROUTES", {}))

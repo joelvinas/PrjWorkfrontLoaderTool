@@ -87,4 +87,7 @@ def mock_patch(**body):
 
 
 def mock_fail(*faults):
-    return http("POST", MOCK_WF + "/_mock/fail", {"faults": list(faults)})
+    answer = http("POST", MOCK_WF + "/_mock/fail", {"faults": list(faults)})
+    if answer[0] != 200:
+        raise ValueError("the mock refused the faults: %r" % (faults,))
+    return answer

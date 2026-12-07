@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Load - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Load</h2>
+<div id="picker"></div>
+<div id="blockers"></div>
+<section class="card">
+  <h3>Preflight (no call is made)</h3>
+  <div id="checks"></div>
+  <div id="numbers" class="row"></div>
+  <details><summary>The calls one record produces</summary><div id="plan"></div></details>
+  <div class="row"><button id="btnPreview" type="button">Show what the next record would send</button><button id="btnRecheck" type="button">Check again</button></div>
+  <div id="preview"></div>
+</section>
+<section class="card">
+  <h3>Run</h3>
+  <p class="hint">Load one record first and look at it in Workfront, then the next ten, then the rest. A run takes only records that have no crosswalk row, so nothing is created twice. The tool never deletes in Workfront.</p>
+  <div class="row" role="radiogroup" aria-label="How many records">
+    <label><input type="radio" name="count" value="1" checked> The next 1</label>
+    <label><input type="radio" name="count" value="10"> The next 10</label>
+    <label><input type="radio" name="count" value="all"> All remaining</label>
+    <label><input type="radio" name="count" value="other"> The next <input id="other" type="number" min="1" value="25" aria-label="Number of records"></label>
+  </div>
+  <div class="row">
+    <label><input id="stopRecord" type="checkbox" checked> Stop on a failed record</label>
+    <label><input id="stopField" type="checkbox"> Stop on a failed field</label>
+    <span class="hint">A run always stops on a systemic error (no answer, throttling, refused key).</span>
+  </div>
+  <div class="row"><button id="btnStart" type="button" class="primary">Start the load</button><button id="btnCancel" type="button" class="danger" hidden>Cancel the run</button><span id="runMsg" class="msg" aria-live="polite"></span></div>
+  <div id="current"></div>
+</section>
+<section class="card">
+  <h3>Earlier runs of this definition</h3>
+  <div id="runs"></div>
+</section>
+<section class="card"><div class="row" id="next"></div></section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/load.js"></script>
+</body>
+</html>

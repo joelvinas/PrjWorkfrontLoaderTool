@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crosswalk - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Crosswalk</h2>
+<section class="card">
+  <p>One row per source record per Workfront object: written by a load, or asserted by a person through an upload. A record with a row here is never created again and never updated. Keys, IDs and statuses only.</p>
+  <div class="row" id="filters"></div>
+  <div class="row"><label class="field">Source key or Workfront ID contains<input id="text" type="text" autocomplete="off"></label><button id="btnSearch" type="button">Search</button><button id="btnClear" type="button">Clear the filters</button></div>
+  <div id="counts" class="row"></div>
+  <div id="grid"></div>
+  <div id="pager" class="row"></div>
+</section>
+<section class="card">
+  <h3>By definition and run</h3>
+  <div id="summary"></div>
+</section>
+<div id="extra"></div>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/crosswalk.js"></script>
+</body>
+</html>
