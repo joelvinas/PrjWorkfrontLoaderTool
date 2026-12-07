@@ -243,7 +243,7 @@ async function initPage(main) {
       el("span", { class: "badge " + (wf ? "ok" : "bad"), text: wf ? "Workfront: " + s.config.host : "Workfront: not configured" }),
       s.config.production ? el("span", { class: "badge bad", text: "PRODUCTION" }) : null,
       el("span", { class: "badge " + (s.db.connected ? "ok" : "bad"), text: s.db.connected ? "Database connected" : "No database" }));
-    if (s.demo) { const b = $("demoBanner"); if (b) b.hidden = false; }
+    if (s.demo) { const b = $("demoBanner"); if (b) { b.hidden = false; if (s.demo_hint) b.appendChild(el("details", {}, el("summary", { text: "Demo help" }), el("p", { text: s.demo_hint }))); } }
     if (main) await main(s);
   } catch (e) { showError(e); }
 }
