@@ -183,7 +183,7 @@ const NAV = [
   ["/portfolio", "1. Portfolios", "Cached parent lists"], ["/source", "2. Source", "Data file and schema"], ["/custom-forms", "3. Custom forms", "Forms and fields"],
   ["/definition", "4. Definition", "Object, forms, parent"], ["/field-mapping", "5. Field mapping", "Source to target"], ["/calculated-fields", "6. Calculated fields", "Documentation"],
   ["/options-mapping", "7. Option values", "Resolve call-outs"], ["/field-validation", "8. Validation", "Pre-check"], ["/load", "9. Load", "Staged push"],
-  ["/crosswalk", "10. Crosswalk", "Relationships"], ["/crosswalk/purge", "Purge", "Database only"],
+  ["/crosswalk", "10. Crosswalk", "Relationships"], ["/crosswalk/purge", "Purge", "Database only"], ["/reconciliation", "Reconciliation", "Find lost creates"],
 ];
 const NAV_BOTTOM = [["/setup", "Setup", "Config and database"], ["/log", "API call log", "Every call"]];
 let PAGES_AVAILABLE = null;

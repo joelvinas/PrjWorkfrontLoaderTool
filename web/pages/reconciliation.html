@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reconciliation - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Reconciliation</h2>
+<div id="picker"></div>
+<section class="card">
+  <p>Reads the objects of the definition's type from Workfront and compares them with the crosswalk. Anything the crosswalk does not know was either entered by hand or is a duplicate from a create whose answer was lost. Read-only: the tool never deletes, and it never guesses which record a stray came from by its name.</p>
+  <div class="row"><button id="btnList" type="button" class="primary">Make the list (reads Workfront)</button><button id="btnDownload" type="button" disabled>Download the list</button><button id="btnUpload" type="button" disabled>Download matched strays as a crosswalk upload file</button></div>
+  <div id="msg" class="msg" aria-live="polite"></div>
+  <div id="result"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/reconciliation.js"></script>
+</body>
+</html>
