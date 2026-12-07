@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 import core
 from core import AppError, Download
+import refdata
 
 HOST = "127.0.0.1"                       # never anything else
 DEFAULT_PORT = 8770
@@ -603,14 +604,14 @@ HTML = "text/html; charset=utf-8"
 JS = "application/javascript; charset=utf-8"
 CSS = "text/css; charset=utf-8"
 # Fixed list: a request path maps to one named file under web/. Nothing from the request is ever joined into a file path.
-PAGES = {"/": "setup", "/setup": "setup", "/log": "log"}
+PAGES = {"/": "setup", "/setup": "setup", "/log": "log", "/portfolio": "portfolio", "/custom-forms": "custom-forms"}
 STATIC = {path: ("pages/%s.html" % name, HTML) for path, name in PAGES.items()}
 STATIC.update({"/%s.js" % name: ("js/%s.js" % name, JS) for name in set(PAGES.values())})
 STATIC.update({"/style.css": ("css/style.css", CSS), "/common.js": ("js/common.js", JS)})
 
 GET_ROUTES = {"/api/status": api_status, "/api/calllog": api_calllog, "/api/export/file": api_export_file}
 POST_ROUTES = {"/api/db/connect": api_db_connect, "/api/db/create": api_db_create, "/api/cache/clear": api_cache_clear, "/api/staging/settings": api_staging_settings}
-PAGE_MODULES = []
+PAGE_MODULES = [refdata]
 for _m in PAGE_MODULES:
     GET_ROUTES.update(getattr(_m, "GET_ROUTES", {}))
     POST_ROUTES.update(getattr(_m, "POST_ROUTES", {}))

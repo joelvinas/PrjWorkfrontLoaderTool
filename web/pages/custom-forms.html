@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Custom forms - Workfront loader</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>Workfront loader</h1>
+  <div id="badges" class="badges"></div>
+</header>
+<div class="shell">
+<nav id="sidenav" class="sidenav" aria-label="Pages"></nav>
+<div class="content">
+<div id="demoBanner" class="banner demo" hidden>Demo mode: the tool talks to mock Workfront and mock Airtable servers on this machine, with fabricated data.</div>
+<div id="globalError" class="banner error" role="alert" hidden></div>
+<main>
+<h2>Custom forms</h2>
+<section class="card">
+  <p class="hint">The custom forms the tool knows about. A form's fields come from its categoryParameters collection. The tool never changes a form in Workfront.</p>
+  <div class="row">
+    <input id="categoryId" type="text" class="wide" aria-label="CategoryID" placeholder="CategoryID to add" autocomplete="off">
+    <button id="btnAdd" type="button" class="primary">Add form</button>
+    <button id="btnRefreshAll" type="button">Refresh all</button>
+  </div>
+  <div id="formMsg" class="msg"></div>
+  <div id="changes"></div>
+  <div id="forms"></div>
+</section>
+<section class="card" id="viewCard" hidden>
+  <h3 id="viewTitle"></h3>
+  <div id="fields"></div>
+</section>
+<section class="card">
+  <h3>Conflict check</h3>
+  <p class="hint">Two forms cannot be on one object when they hold the same custom field. This is judged by parameter ID only: names and labels can change at any time.</p>
+  <div id="conflicts"></div>
+</section>
+</main>
+</div>
+</div>
+<script src="/common.js"></script>
+<script src="/custom-forms.js"></script>
+</body>
+</html>
